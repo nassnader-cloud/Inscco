@@ -1,0 +1,1026 @@
+import React, { useState } from 'react';
+import { ArrowRight, Briefcase, TrendingUp, CheckCircle, Mail, Phone, Users, Target, Zap, Award, BookOpen, Globe, BarChart3, Rocket, Clock, Languages } from 'lucide-react';
+
+export default function InSccoBilingualWebsite() {
+  const [language, setLanguage] = useState('en');
+  const [activeService, setActiveService] = useState(null);
+
+  const isArabic = language === 'ar';
+
+  const translations = {
+    en: {
+      // Navigation
+      navServices: 'Services',
+      navResults: 'Results',
+      navAssessment: 'Start Assessment',
+      
+      // Business Name
+      businessName: 'InScco',
+      businessTagline: 'Small Business Solutions',
+      businessFullName: 'InScco Small Business Solutions',
+      
+      // Hero Section
+      heroTag: 'Established 2013 • Serving Canada-wide & Worldwide',
+      heroTitle1: 'Build a Business That',
+      heroTitle2: 'Works Without Breaking You',
+      heroSubtitle: 'Strategic consulting and hands-on training for small business owners who refuse to settle for survival mode',
+      heroPhilosophy: 'We don\'t just consult. We build businesses with you.',
+      heroCTA: 'Start Your Free Assessment',
+      heroSecondaryCTA: 'Explore Services',
+      
+      // Hero Stats
+      stat1: '20+',
+      stat1Label: 'Businesses Launched',
+      stat2: '25 Years',
+      stat2Label: 'Business Ownership Experience',
+      stat3: '$100K-$1M',
+      stat3Label: 'Sweet Spot Revenue',
+      
+      // Problem Section
+      problemTitle: 'Sound Familiar?',
+      problemSubtitle: 'These are the challenges we help solve every day',
+      problem1Title: 'Stuck in the Day-to-Day',
+      problem1Desc: 'You\'re working IN your business instead of ON it. No time for strategy, just fighting fires.',
+      problem2Title: 'Revenue Plateau',
+      problem2Desc: 'Sales have stalled. You\'re working harder but not seeing the growth you need.',
+      problem3Title: 'Inefficient Operations',
+      problem3Desc: 'Processes are messy, costs are creeping up, and profitability is suffering.',
+      problem4Title: 'Team Challenges',
+      problem4Desc: 'Hiring, training, and retaining good people feels impossible. Your team needs development.',
+      truthTitle: 'Here\'s the truth:',
+      truthText: 'You don\'t need more generic advice from consultants who\'ve never run a business. You need someone who\'s been in your shoes, built successful companies, AND knows how to teach you to do the same.',
+      
+      // Results Section
+      resultsTitle: 'Real Results for Real Businesses',
+      resultsSubtitle: 'We don\'t just give advice. We deliver measurable outcomes.',
+      result1Stat: '+32%',
+      result1Title: 'Revenue Growth',
+      result1Desc: 'Increased revenue by 32% in one year for a retail business through digital marketing campaigns and strategic market positioning.',
+      result2Stat: '$44K',
+      result2Title: 'Cost Savings',
+      result2Desc: 'Reduced operational costs by $44K annually for a service business by implementing Six Sigma methodology and process optimization.',
+      result3Stat: '20+',
+      result3Title: 'Successful Launches',
+      result3Desc: 'Launched 20+ startups across services, manufacturing, and retail industries that established sustainable growth and profitability.',
+      
+      // Your Edge Section
+      edgeTitle1: 'Most Consultants Give You Theory.',
+      edgeTitle2: 'I Give You What Actually Works.',
+      edgeIntro: 'I\'m Nader Abdullah, and I don\'t just give advice — I work alongside you. Here\'s why that matters:',
+      edgePara1: 'I\'ve spent 25+ years building and running businesses. I know what it\'s like to make payroll, manage cash flow, deal with difficult customers, and scale a team. This isn\'t textbook knowledge — it\'s battle-tested experience from over two decades in the trenches.',
+      edgePara2: 'I\'ve also spent 14+ years as a business instructor with an MBA in Training and Development. I don\'t just know business — I know how to teach it in a way that sticks.',
+      credential1Title: '25+ Years as Entrepreneur',
+      credential1Desc: 'Founded and scaled multiple businesses including InScco Small-Business Solutions (est. 2013), Horizons Integrated Systems, and more',
+      credential2Title: '14+ Years as Business Instructor',
+      credential2Desc: 'MBA in Training & Development • Taught hundreds of business students and professionals',
+      credential3Title: 'Certified Expert',
+      credential3Desc: 'Six Sigma • ISO Quality Management Systems • Leadership Training',
+      
+      // Services Section
+      servicesTitle: 'How We Help You Succeed',
+      servicesSubtitle: 'Strategic services designed for small businesses at every stage',
+      servicesClickMore: 'Click to learn more',
+      servicesIncluded: 'What\'s Included:',
+      servicesNote: 'Services available hourly or as comprehensive packages • Virtual and in-person options',
+      servicesCTA: 'Start Your Assessment',
+      servicesNotSure: 'Not sure which service you need?',
+      servicesNotSureText: 'Let\'s talk. In your free 60-minute assessment, we\'ll identify exactly what your business needs most.',
+      servicesNotSureCTA: 'Start Your Free Assessment',
+      
+      // Service 1: Startup
+      service1Title: 'Start-Up Launch Program',
+      service1Desc: 'Turn your business idea into reality with a complete launch strategy.',
+      service1Detail1: 'Business plan development and market validation',
+      service1Detail2: 'Financial projections and funding strategy',
+      service1Detail3: 'Legal structure and compliance guidance',
+      service1Detail4: 'Launch timeline and 90-day action plan',
+      service1Detail5: 'Implementation support and accountability',
+      
+      // Service 2: Operations
+      service2Title: 'Operations & Process Improvement',
+      service2Desc: 'Streamline operations, cut costs, and boost profitability.',
+      service2Detail1: 'Workflow analysis and optimization',
+      service2Detail2: 'Quality management systems (Six Sigma & ISO certified)',
+      service2Detail3: 'Standard operating procedures (SOPs)',
+      service2Detail4: 'Cost reduction strategies',
+      service2Detail5: 'Performance metrics and KPI tracking',
+      
+      // Service 3: Coaching
+      service3Title: 'Business Owner Coaching',
+      service3Desc: 'One-on-one strategic guidance to lead with confidence.',
+      service3Detail1: 'Executive coaching and strategic support',
+      service3Detail2: 'Decision-making and problem-solving',
+      service3Detail3: 'Leadership development',
+      service3Detail4: 'Work-life balance and time management',
+      service3Detail5: 'Accountability and goal achievement',
+      
+      // Service 4: Workshops
+      service4Title: 'Workshops & Training',
+      service4Desc: 'Engaging, practical training that creates lasting change.',
+      service4Detail1: 'Custom workshops on business topics',
+      service4Detail2: 'Team training and skill development',
+      service4Detail3: 'Leadership development programs',
+      service4Detail4: 'Virtual and in-person options',
+      service4Detail5: 'Half-day and full-day intensives',
+      
+      // How It Works Section
+      howItWorksTitle: 'How We Work Together',
+      howItWorksSubtitle: 'A proven process that gets results',
+      step1Title: 'Free Assessment',
+      step1Desc: '60-minute deep dive into your business. We\'ll identify your top 3 opportunities for growth.',
+      step2Title: 'Custom Strategy',
+      step2Desc: 'We design a tailored plan specific to your business, goals, and budget.',
+      step3Title: 'Implementation',
+      step3Desc: 'We work alongside you to execute the plan. Training, coaching, and hands-on support.',
+      step4Title: 'Sustainable Growth',
+      step4Desc: 'You achieve measurable results and gain the systems to keep growing long after we\'re done.',
+      
+      // Who We Serve Section
+      whoWeServeTitle: 'Who We Serve Best',
+      whoWeServeSubtitle: 'Small businesses at any stage, across industries',
+      segment1Title: 'Startups',
+      segment1Desc: 'Aspiring entrepreneurs with a business idea who need help turning it into reality.',
+      segment1Point1: 'Pre-launch or just launched',
+      segment1Point2: 'Need business planning',
+      segment1Point3: 'Looking for guidance',
+      segment2Title: 'Growing Businesses',
+      segment2Desc: 'Established businesses ($100K-$1M revenue) ready to scale and optimize.',
+      segment2Point1: 'Revenue plateau',
+      segment2Point2: 'Operational challenges',
+      segment2Point3: 'Ready to scale',
+      segment3Title: 'Owners & Teams',
+      segment3Desc: 'Business owners and their teams who need training, coaching, and development.',
+      segment3Point1: 'Leadership development',
+      segment3Point2: 'Staff training needs',
+      segment3Point3: 'Strategic guidance',
+      industriesLabel: 'Industries:',
+      industriesText: 'Retail, Services, Manufacturing, Professional Services, and more',
+      locationLabel: 'Location:',
+      locationText: 'Based in Vancouver • Serving Canada-wide • Virtual worldwide',
+      
+      // Assessment CTA Section
+      assessmentTag: 'Limited Spots Available Each Month',
+      assessmentTitle: 'Start Your Free Business Assessment',
+      assessmentSubtitle: 'Complete our comprehensive questionnaire and schedule your 60-minute strategy session. We\'ll review your answers in advance and come prepared to identify your top 3 opportunities for growth.',
+      assessmentHowTitle: 'Here\'s How It Works:',
+      assessmentStep1Title: 'Complete the Assessment Form',
+      assessmentStep1Desc: 'Takes 5-10 minutes • Tell us about your business, challenges, and goals',
+      assessmentStep2Title: 'Schedule Your Session',
+      assessmentStep2Desc: 'Choose a time that works for you • Virtual or in-person (Vancouver area)',
+      assessmentStep3Title: 'We Review Your Answers',
+      assessmentStep3Desc: 'We prepare in advance to maximize your 60 minutes',
+      assessmentStep4Title: 'Get Your Action Plan',
+      assessmentStep4Desc: 'Walk away with specific next steps • No obligation to work with us',
+      assessmentWhatTitle: 'What You\'ll Get in Your Assessment:',
+      assessmentBenefit1: 'Business health analysis',
+      assessmentBenefit2: 'Top 3 growth opportunities',
+      assessmentBenefit3: 'Action plan outline',
+      assessmentBenefit4: 'No obligation or pressure',
+      assessmentCTA: 'Start Your Assessment Now',
+      assessmentNote: '✓ Free • No credit card required • Takes 5-10 minutes',
+      
+      // Contact Section
+      contactTitle: 'Let\'s Talk About Your Business',
+      contactSubtitle: 'Multiple ways to get in touch',
+      contactPhone: 'Call or Text',
+      contactEmail: 'Email',
+      contactLocation: 'Location',
+      contactLocationText: 'Vancouver, BC',
+      contactLocationSub: 'Serving Canada & Worldwide',
+      
+      // Footer
+      footerTagline: 'We don\'t just consult. We build businesses with you.',
+      footerCopyright: '© 2025 InScco Small Business Solutions. All rights reserved.',
+      footerEstablished: 'Established 2013',
+    },
+    ar: {
+      // Navigation
+      navServices: 'الخدمات',
+      navResults: 'النتائج',
+      navAssessment: 'ابدأ التقييم',
+      
+      // Business Name
+      businessName: 'إنسكو',
+      businessTagline: 'لحلول الأعمال الصغيرة',
+      businessFullName: 'إنسكو لحلول الأعمال الصغيرة',
+      
+      // Hero Section
+      heroTag: 'تأسست عام 2013 • نخدم كندا والعالم',
+      heroTitle1: 'ابنِ عملاً',
+      heroTitle2: 'ينجح دون أن يُنهكك',
+      heroSubtitle: 'استشارات استراتيجية وتدريب عملي لأصحاب الأعمال الصغيرة الذين يرفضون الاكتفاء بالبقاء على قيد الحياة',
+      heroPhilosophy: 'نحن لا نقدم الاستشارات فقط. بل نبني الأعمال معك.',
+      heroCTA: 'ابدأ تقييمك المجاني',
+      heroSecondaryCTA: 'استكشف الخدمات',
+      
+      // Hero Stats
+      stat1: '+20',
+      stat1Label: 'مشروع تم إطلاقه',
+      stat2: '25 عاماً',
+      stat2Label: 'خبرة في ملكية الأعمال',
+      stat3: '$100K-$1M',
+      stat3Label: 'نطاق الإيرادات المثالي',
+      
+      // Problem Section
+      problemTitle: 'هل تبدو مألوفة؟',
+      problemSubtitle: 'هذه هي التحديات التي نساعد في حلها كل يوم',
+      problem1Title: 'عالق في المهام اليومية',
+      problem1Desc: 'أنت تعمل داخل عملك بدلاً من العمل على عملك. لا وقت للاستراتيجية، فقط إطفاء الحرائق.',
+      problem2Title: 'ركود الإيرادات',
+      problem2Desc: 'المبيعات توقفت. أنت تعمل بجد أكبر لكن لا ترى النمو الذي تحتاجه.',
+      problem3Title: 'عمليات غير فعالة',
+      problem3Desc: 'العمليات فوضوية، التكاليف تتزايد، والربحية تعاني.',
+      problem4Title: 'تحديات الفريق',
+      problem4Desc: 'التوظيف والتدريب والاحتفاظ بالموظفين الجيدين يبدو مستحيلاً. فريقك بحاجة إلى تطوير.',
+      truthTitle: 'إليك الحقيقة:',
+      truthText: 'أنت لا تحتاج إلى المزيد من النصائح العامة من مستشارين لم يديروا عملاً من قبل. أنت بحاجة إلى شخص مر بتجربتك، وبنى شركات ناجحة، ويعرف كيف يعلمك أن تفعل الشيء نفسه.',
+      
+      // Results Section
+      resultsTitle: 'نتائج حقيقية لأعمال حقيقية',
+      resultsSubtitle: 'نحن لا نقدم النصائح فقط. بل نحقق نتائج قابلة للقياس.',
+      result1Stat: '+32%',
+      result1Title: 'نمو الإيرادات',
+      result1Desc: 'زيادة الإيرادات بنسبة 32% في سنة واحدة لشركة تجزئة من خلال حملات التسويق الرقمي والتموضع الاستراتيجي في السوق.',
+      result2Stat: '$44K',
+      result2Title: 'توفير في التكاليف',
+      result2Desc: 'تقليل التكاليف التشغيلية بمقدار $44,000 سنوياً لشركة خدمات من خلال تطبيق منهجية Six Sigma وتحسين العمليات.',
+      result3Stat: '+20',
+      result3Title: 'إطلاقات ناجحة',
+      result3Desc: 'إطلاق أكثر من 20 شركة ناشئة في قطاعات الخدمات والتصنيع والتجزئة حققت نمواً مستداماً وربحية.',
+      
+      // Your Edge Section
+      edgeTitle1: 'معظم المستشارين يعطونك النظرية.',
+      edgeTitle2: 'أنا أعطيك ما ينجح فعلاً.',
+      edgeIntro: 'أنا نادر عبدالله، ولا أقدم النصائح فقط — بل أعمل إلى جانبك. إليك لماذا هذا مهم:',
+      edgePara1: 'لقد قضيت أكثر من 25 عاماً في بناء وإدارة الأعمال. أعرف كيف يبدو دفع الرواتب، وإدارة التدفق النقدي، والتعامل مع العملاء الصعبين، وتوسيع الفريق. هذه ليست معرفة نظرية — بل خبرة مُختبرة في الميدان على مدى أكثر من عقدين.',
+      edgePara2: 'كما قضيت أكثر من 14 عاماً كمدرس أعمال مع ماجستير في إدارة الأعمال متخصص في التدريب والتطوير. أنا لا أعرف الأعمال فقط — بل أعرف كيف أعلمها بطريقة تبقى وتؤثر.',
+      credential1Title: 'أكثر من 25 عاماً كرائد أعمال',
+      credential1Desc: 'أسس وطور عدة أعمال بما في ذلك إنسكو لحلول الأعمال الصغيرة (تأسست 2013)، وأنظمة هورايزونز المتكاملة، والمزيد',
+      credential2Title: 'أكثر من 14 عاماً كمدرس أعمال',
+      credential2Desc: 'ماجستير في إدارة الأعمال في التدريب والتطوير • علّم المئات من طلاب الأعمال والمهنيين',
+      credential3Title: 'خبير معتمد',
+      credential3Desc: 'Six Sigma • أنظمة إدارة الجودة ISO • التدريب القيادي',
+      
+      // Services Section
+      servicesTitle: 'كيف نساعدك على النجاح',
+      servicesSubtitle: 'خدمات استراتيجية مصممة للأعمال الصغيرة في كل مرحلة',
+      servicesClickMore: 'انقر لمعرفة المزيد',
+      servicesIncluded: 'ما يشمله:',
+      servicesNote: 'الخدمات متاحة بالساعة أو كحزم شاملة • خيارات افتراضية وحضورية',
+      servicesCTA: 'ابدأ تقييمك',
+      servicesNotSure: 'غير متأكد من الخدمة التي تحتاجها؟',
+      servicesNotSureText: 'دعنا نتحدث. في تقييمك المجاني لمدة 60 دقيقة، سنحدد بالضبط ما يحتاجه عملك أكثر.',
+      servicesNotSureCTA: 'ابدأ تقييمك المجاني',
+      
+      // Service 1: Startup
+      service1Title: 'برنامج إطلاق الشركات الناشئة',
+      service1Desc: 'حول فكرة عملك إلى واقع مع استراتيجية إطلاق كاملة.',
+      service1Detail1: 'تطوير خطة العمل والتحقق من السوق',
+      service1Detail2: 'التوقعات المالية واستراتيجية التمويل',
+      service1Detail3: 'الهيكل القانوني وإرشادات الامتثال',
+      service1Detail4: 'جدول الإطلاق وخطة عمل لـ 90 يوماً',
+      service1Detail5: 'دعم التنفيذ والمساءلة',
+      
+      // Service 2: Operations
+      service2Title: 'العمليات وتحسين العمليات',
+      service2Desc: 'تبسيط العمليات، خفض التكاليف، وزيادة الربحية.',
+      service2Detail1: 'تحليل وتحسين سير العمل',
+      service2Detail2: 'أنظمة إدارة الجودة (معتمد Six Sigma و ISO)',
+      service2Detail3: 'إجراءات التشغيل الموحدة (SOPs)',
+      service2Detail4: 'استراتيجيات خفض التكاليف',
+      service2Detail5: 'مقاييس الأداء وتتبع مؤشرات الأداء الرئيسية',
+      
+      // Service 3: Coaching
+      service3Title: 'تدريب أصحاب الأعمال',
+      service3Desc: 'إرشاد استراتيجي فردي للقيادة بثقة.',
+      service3Detail1: 'التدريب التنفيذي والدعم الاستراتيجي',
+      service3Detail2: 'اتخاذ القرار وحل المشكلات',
+      service3Detail3: 'تطوير القيادة',
+      service3Detail4: 'التوازن بين العمل والحياة وإدارة الوقت',
+      service3Detail5: 'المساءلة وتحقيق الأهداف',
+      
+      // Service 4: Workshops
+      service4Title: 'ورش العمل والتدريب',
+      service4Desc: 'تدريب عملي وجذاب يخلق تغييراً دائماً.',
+      service4Detail1: 'ورش عمل مخصصة حول موضوعات الأعمال',
+      service4Detail2: 'تدريب الفريق وتطوير المهارات',
+      service4Detail3: 'برامج تطوير القيادة',
+      service4Detail4: 'خيارات افتراضية وحضورية',
+      service4Detail5: 'جلسات مكثفة نصف يوم ويوم كامل',
+      
+      // How It Works Section
+      howItWorksTitle: 'كيف نعمل معاً',
+      howItWorksSubtitle: 'عملية مُثبتة تحقق نتائج',
+      step1Title: 'تقييم مجاني',
+      step1Desc: 'غوص عميق لمدة 60 دقيقة في عملك. سنحدد أهم 3 فرص للنمو.',
+      step2Title: 'استراتيجية مخصصة',
+      step2Desc: 'نصمم خطة مخصصة لعملك وأهدافك وميزانيتك.',
+      step3Title: 'التنفيذ',
+      step3Desc: 'نعمل إلى جانبك لتنفيذ الخطة. التدريب والتوجيه والدعم العملي.',
+      step4Title: 'نمو مستدام',
+      step4Desc: 'تحقق نتائج قابلة للقياس وتكتسب الأنظمة للاستمرار في النمو بعد انتهاء عملنا.',
+      
+      // Who We Serve Section
+      whoWeServeTitle: 'من نخدم بشكل أفضل',
+      whoWeServeSubtitle: 'الأعمال الصغيرة في أي مرحلة، عبر الصناعات',
+      segment1Title: 'الشركات الناشئة',
+      segment1Desc: 'رواد الأعمال الطموحون الذين لديهم فكرة عمل ويحتاجون إلى مساعدة لتحويلها إلى واقع.',
+      segment1Point1: 'ما قبل الإطلاق أو تم الإطلاق للتو',
+      segment1Point2: 'بحاجة إلى تخطيط الأعمال',
+      segment1Point3: 'يبحثون عن التوجيه',
+      segment2Title: 'الأعمال النامية',
+      segment2Desc: 'أعمال راسخة (إيرادات $100K-$1M) جاهزة للتوسع والتحسين.',
+      segment2Point1: 'ركود الإيرادات',
+      segment2Point2: 'تحديات تشغيلية',
+      segment2Point3: 'جاهز للتوسع',
+      segment3Title: 'الملاك والفرق',
+      segment3Desc: 'أصحاب الأعمال وفرقهم الذين يحتاجون إلى التدريب والتوجيه والتطوير.',
+      segment3Point1: 'تطوير القيادة',
+      segment3Point2: 'احتياجات تدريب الموظفين',
+      segment3Point3: 'التوجيه الاستراتيجي',
+      industriesLabel: 'الصناعات:',
+      industriesText: 'التجزئة، الخدمات، التصنيع، الخدمات المهنية، والمزيد',
+      locationLabel: 'الموقع:',
+      locationText: 'مقرنا في فانكوفر • نخدم كندا • افتراضي حول العالم',
+      
+      // Assessment CTA Section
+      assessmentTag: 'أماكن محدودة متاحة كل شهر',
+      assessmentTitle: 'ابدأ تقييم عملك المجاني',
+      assessmentSubtitle: 'أكمل استبياننا الشامل وحدد موعد جلستك الاستراتيجية لمدة 60 دقيقة. سنراجع إجاباتك مسبقاً ونأتي مستعدين لتحديد أهم 3 فرص للنمو.',
+      assessmentHowTitle: 'إليك كيف يعمل:',
+      assessmentStep1Title: 'أكمل نموذج التقييم',
+      assessmentStep1Desc: 'يستغرق 5-10 دقائق • أخبرنا عن عملك وتحدياتك وأهدافك',
+      assessmentStep2Title: 'حدد موعد جلستك',
+      assessmentStep2Desc: 'اختر وقتاً يناسبك • افتراضي أو حضوري (منطقة فانكوفر)',
+      assessmentStep3Title: 'نراجع إجاباتك',
+      assessmentStep3Desc: 'نستعد مسبقاً لتحقيق أقصى استفادة من 60 دقيقة',
+      assessmentStep4Title: 'احصل على خطة عملك',
+      assessmentStep4Desc: 'غادر بخطوات محددة تالية • لا التزام للعمل معنا',
+      assessmentWhatTitle: 'ما ستحصل عليه في تقييمك:',
+      assessmentBenefit1: 'تحليل صحة العمل',
+      assessmentBenefit2: 'أهم 3 فرص للنمو',
+      assessmentBenefit3: 'مخطط خطة العمل',
+      assessmentBenefit4: 'لا التزام أو ضغط',
+      assessmentCTA: 'ابدأ تقييمك الآن',
+      assessmentNote: '✓ مجاني • لا حاجة لبطاقة ائتمان • يستغرق 5-10 دقائق',
+      
+      // Contact Section
+      contactTitle: 'لنتحدث عن عملك',
+      contactSubtitle: 'طرق متعددة للتواصل',
+      contactPhone: 'اتصل أو أرسل رسالة',
+      contactEmail: 'البريد الإلكتروني',
+      contactLocation: 'الموقع',
+      contactLocationText: 'فانكوفر، كولومبيا البريطانية',
+      contactLocationSub: 'نخدم كندا والعالم',
+      
+      // Footer
+      footerTagline: 'نحن لا نقدم الاستشارات فقط. بل نبني الأعمال معك.',
+      footerCopyright: '© 2025 إنسكو لحلول الأعمال الصغيرة. جميع الحقوق محفوظة.',
+      footerEstablished: 'تأسست عام 2013',
+    }
+  };
+
+  const t = translations[language];
+  const dir = isArabic ? 'rtl' : 'ltr';
+
+  const services = [
+    {
+      id: 'startup',
+      icon: Rocket,
+      title: t.service1Title,
+      color: 'from-green-600 to-emerald-600',
+      description: t.service1Desc,
+      details: [t.service1Detail1, t.service1Detail2, t.service1Detail3, t.service1Detail4, t.service1Detail5]
+    },
+    {
+      id: 'operations',
+      icon: TrendingUp,
+      title: t.service2Title,
+      color: 'from-blue-600 to-indigo-600',
+      description: t.service2Desc,
+      details: [t.service2Detail1, t.service2Detail2, t.service2Detail3, t.service2Detail4, t.service2Detail5]
+    },
+    {
+      id: 'coaching',
+      icon: Award,
+      title: t.service3Title,
+      color: 'from-yellow-500 to-amber-500',
+      description: t.service3Desc,
+      details: [t.service3Detail1, t.service3Detail2, t.service3Detail3, t.service3Detail4, t.service3Detail5]
+    },
+    {
+      id: 'workshops',
+      icon: BookOpen,
+      title: t.service4Title,
+      color: 'from-green-600 to-teal-600',
+      description: t.service4Desc,
+      details: [t.service4Detail1, t.service4Detail2, t.service4Detail3, t.service4Detail4, t.service4Detail5]
+    }
+  ];
+
+  const formLink = isArabic ? 'YOUR-ARABIC-GOOGLE-FORM-LINK' : 'YOUR-ENGLISH-GOOGLE-FORM-LINK';
+
+  return (
+    <div className="min-h-screen bg-slate-900 text-white" dir={dir} style={{ fontFamily: isArabic ? "'Tajawal', 'Arial', sans-serif" : "'Inter', sans-serif" }}>
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className={`flex items-center gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+            <img 
+              src="inscco-logo.png" 
+              alt="InScco Business Solutions" 
+              className="h-12 w-auto"
+            />
+          </div>
+          <div className={`flex items-center gap-4 ${isArabic ? 'flex-row-reverse' : ''}`}>
+            {/* Language Toggle */}
+            <button
+              onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 text-sm"
+              aria-label="Toggle language"
+            >
+              <Languages className="w-4 h-4" />
+              <span>{language === 'en' ? 'العربية' : 'English'}</span>
+            </button>
+            <a href="#services" className="hidden md:block text-slate-300 hover:text-white transition-colors text-sm">{t.navServices}</a>
+            <a href="#results" className="hidden md:block text-slate-300 hover:text-white transition-colors text-sm">{t.navResults}</a>
+            <a href="#assessment" className="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-full font-semibold text-sm transition-all transform hover:scale-105 flex items-center gap-2 shadow-lg">
+              {t.navAssessment}
+              <ArrowRight className={`w-4 h-4 ${isArabic ? 'rotate-180' : ''}`} />
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div className="absolute inset-0 bg-gradient-to-br from-green-900/30 via-slate-900 to-blue-900/30"></div>
+        <div className="absolute inset-0 opacity-10" style={{backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzBoLTZWMGg2djMwem0wIDMwSDI0VjMwaDEydjMweiIvPjwvZz48L2c+PC9zdmc+')"}}></div>
+        
+        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
+          <div className="inline-block mb-6 px-4 py-2 bg-green-600/20 border border-green-600/30 rounded-full text-green-400 text-sm font-medium">
+            {t.heroTag}
+          </div>
+          
+          <h1 className={`text-5xl md:text-7xl font-bold mb-6 leading-tight ${isArabic ? 'leading-relaxed' : ''}`}>
+            {t.heroTitle1}<br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-400 to-yellow-400">
+              {t.heroTitle2}
+            </span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl mb-4 text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            {t.heroSubtitle}
+          </p>
+          
+          <p className="text-lg text-slate-400 mb-10 max-w-2xl mx-auto">
+            {t.heroPhilosophy}
+          </p>
+          
+          <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 ${isArabic ? 'sm:flex-row-reverse' : ''}`}>
+            <a href={formLink} target="_blank" rel="noopener noreferrer" className={`bg-green-600 hover:bg-green-700 px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-2xl flex items-center gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+              {t.heroCTA}
+              <ArrowRight className={`w-5 h-5 ${isArabic ? 'rotate-180' : ''}`} />
+            </a>
+            <a href="#services" className="border-2 border-slate-600 hover:border-green-600 px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center gap-2">
+              {t.heroSecondaryCTA}
+            </a>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div className="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-xl">
+              <div className="text-3xl font-bold text-green-400 mb-2">{t.stat1}</div>
+              <div className="text-slate-300">{t.stat1Label}</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-xl">
+              <div className="text-3xl font-bold text-green-400 mb-2">{t.stat2}</div>
+              <div className="text-slate-300">{t.stat2Label}</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-xl">
+              <div className="text-3xl font-bold text-green-400 mb-2">{t.stat3}</div>
+              <div className="text-slate-300">{t.stat3Label}</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Problem Section */}
+      <section className="py-20 px-6 bg-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.problemTitle}</h2>
+            <p className="text-xl text-slate-400">{t.problemSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-slate-900 border border-slate-700 p-6 rounded-xl">
+              <div className="text-red-400 text-4xl mb-4">❌</div>
+              <h3 className="text-xl font-bold mb-3">{t.problem1Title}</h3>
+              <p className="text-slate-400">{t.problem1Desc}</p>
+            </div>
+            
+            <div className="bg-slate-900 border border-slate-700 p-6 rounded-xl">
+              <div className="text-red-400 text-4xl mb-4">❌</div>
+              <h3 className="text-xl font-bold mb-3">{t.problem2Title}</h3>
+              <p className="text-slate-400">{t.problem2Desc}</p>
+            </div>
+            
+            <div className="bg-slate-900 border border-slate-700 p-6 rounded-xl">
+              <div className="text-red-400 text-4xl mb-4">❌</div>
+              <h3 className="text-xl font-bold mb-3">{t.problem3Title}</h3>
+              <p className="text-slate-400">{t.problem3Desc}</p>
+            </div>
+            
+            <div className="bg-slate-900 border border-slate-700 p-6 rounded-xl">
+              <div className="text-red-400 text-4xl mb-4">❌</div>
+              <h3 className="text-xl font-bold mb-3">{t.problem4Title}</h3>
+              <p className="text-slate-400">{t.problem4Desc}</p>
+            </div>
+          </div>
+
+          <div className="mt-12 bg-gradient-to-r from-green-600/20 to-blue-600/20 border border-green-600/30 p-8 rounded-2xl text-center">
+            <h3 className="text-2xl font-bold mb-4 text-green-400">{t.truthTitle}</h3>
+            <p className="text-lg text-slate-300 max-w-3xl mx-auto">
+              {t.truthText}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Results Section */}
+      <section id="results" className="py-20 px-6 bg-slate-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.resultsTitle}</h2>
+            <p className="text-xl text-slate-400">{t.resultsSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-gradient-to-br from-green-900/40 to-slate-800 border border-green-600/30 p-8 rounded-2xl">
+              <div className="w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center mb-6">
+                <BarChart3 className="w-8 h-8 text-green-400" />
+              </div>
+              <div className="text-5xl font-bold text-green-400 mb-4">{t.result1Stat}</div>
+              <h3 className="text-xl font-bold mb-3">{t.result1Title}</h3>
+              <p className="text-slate-400 leading-relaxed">
+                {t.result1Desc}
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-br from-blue-900/40 to-slate-800 border border-blue-600/30 p-8 rounded-2xl">
+              <div className="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center mb-6">
+                <TrendingUp className="w-8 h-8 text-blue-400" />
+              </div>
+              <div className="text-5xl font-bold text-blue-400 mb-4">{t.result2Stat}</div>
+              <h3 className="text-xl font-bold mb-3">{t.result2Title}</h3>
+              <p className="text-slate-400 leading-relaxed">
+                {t.result2Desc}
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-br from-yellow-900/40 to-slate-800 border border-yellow-600/30 p-8 rounded-2xl">
+              <div className="w-16 h-16 bg-yellow-600/20 rounded-full flex items-center justify-center mb-6">
+                <Rocket className="w-8 h-8 text-yellow-400" />
+              </div>
+              <div className="text-5xl font-bold text-yellow-400 mb-4">{t.result3Stat}</div>
+              <h3 className="text-xl font-bold mb-3">{t.result3Title}</h3>
+              <p className="text-slate-400 leading-relaxed">
+                {t.result3Desc}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Your Edge Section */}
+      <section className="py-20 px-6 bg-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <div className={`grid md:grid-cols-2 gap-12 items-center ${isArabic ? 'md:grid-flow-col-dense' : ''}`}>
+            <div className={isArabic ? 'md:col-start-2' : ''}>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                {t.edgeTitle1}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400"> {t.edgeTitle2}</span>
+              </h2>
+              <p className="text-lg text-slate-300 mb-6 leading-relaxed">
+                {t.edgeIntro}
+              </p>
+              <p className="text-lg text-slate-300 mb-6 leading-relaxed">
+                {t.edgePara1}
+              </p>
+              <p className="text-lg text-slate-300 leading-relaxed">
+                {t.edgePara2}
+              </p>
+            </div>
+
+            <div className={`space-y-6 ${isArabic ? 'md:col-start-1 md:row-start-1' : ''}`}>
+              <div className="bg-gradient-to-r from-green-600 to-emerald-600 p-6 rounded-2xl">
+                <div className={`flex items-start gap-4 ${isArabic ? 'flex-row-reverse text-right' : ''}`}>
+                  <Briefcase className="w-8 h-8 text-yellow-300 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">{t.credential1Title}</h3>
+                    <p className="text-slate-100">{t.credential1Desc}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 rounded-2xl">
+                <div className={`flex items-start gap-4 ${isArabic ? 'flex-row-reverse text-right' : ''}`}>
+                  <BookOpen className="w-8 h-8 text-yellow-300 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">{t.credential2Title}</h3>
+                    <p className="text-slate-100">{t.credential2Desc}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-yellow-600 to-amber-600 p-6 rounded-2xl">
+                <div className={`flex items-start gap-4 ${isArabic ? 'flex-row-reverse text-right' : ''}`}>
+                  <Award className="w-8 h-8 text-slate-900 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">{t.credential3Title}</h3>
+                    <p className="text-slate-100">{t.credential3Desc}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 px-6 bg-slate-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.servicesTitle}</h2>
+            <p className="text-xl text-slate-400">{t.servicesSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-12">
+            {services.map((service) => {
+              const Icon = service.icon;
+              const isActive = activeService === service.id;
+              
+              return (
+                <div
+                  key={service.id}
+                  onClick={() => setActiveService(isActive ? null : service.id)}
+                  className={`cursor-pointer transition-all transform hover:scale-105 ${
+                    isActive 
+                      ? 'md:col-span-2 bg-gradient-to-br ' + service.color + ' shadow-2xl' 
+                      : 'bg-slate-800 hover:bg-slate-700'
+                  } p-8 rounded-2xl border ${isActive ? 'border-transparent' : 'border-slate-700'}`}
+                >
+                  <div className={`flex items-start gap-4 mb-4 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                    <div className={`w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                      isArabic ? 'ml-4 mr-0' : 'mr-4 ml-0'
+                    } ${isActive ? 'bg-white/20' : 'bg-gradient-to-br ' + service.color}`}>
+                      <Icon className={`w-7 h-7 ${isArabic ? 'rotate-180' : ''}`} />
+                    </div>
+                    <div className={`flex-1 ${isArabic ? 'text-right' : ''}`}>
+                      <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
+                      <p className={`text-sm ${isActive ? 'text-slate-100' : 'text-slate-400'}`}>
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {isActive && (
+                    <div className={`mt-6 ${isArabic ? 'pr-18 text-right' : 'pl-18'}`}>
+                      <h4 className="font-semibold mb-3 text-lg">{t.servicesIncluded}</h4>
+                      <div className="space-y-2">
+                        {service.details.map((detail, idx) => (
+                          <div key={idx} className={`flex items-start gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                            <CheckCircle className="w-5 h-5 text-yellow-300 flex-shrink-0 mt-0.5" />
+                            <span className="text-slate-100">{detail}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-6 pt-6 border-t border-white/20">
+                        <p className="text-sm text-slate-200 mb-4">
+                          {t.servicesNote}
+                        </p>
+                        <a href="#assessment" className={`inline-flex items-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-full font-bold hover:bg-yellow-300 transition-colors ${isArabic ? 'flex-row-reverse' : ''}`}>
+                          {t.servicesCTA}
+                          <ArrowRight className={`w-4 h-4 ${isArabic ? 'rotate-180' : ''}`} />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {!isActive && (
+                    <div className={`mt-4 text-sm text-green-400 font-semibold flex items-center gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                      {t.servicesClickMore} <ArrowRight className={`w-4 h-4 ${isArabic ? 'rotate-180' : ''}`} />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 border border-green-600/30 p-8 rounded-2xl text-center">
+            <h3 className="text-2xl font-bold mb-4">{t.servicesNotSure}</h3>
+            <p className="text-lg text-slate-300 mb-6">
+              {t.servicesNotSureText}
+            </p>
+            <a href="#assessment" className={`inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 ${isArabic ? 'flex-row-reverse' : ''}`}>
+              {t.servicesNotSureCTA}
+              <ArrowRight className={`w-5 h-5 ${isArabic ? 'rotate-180' : ''}`} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-20 px-6 bg-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.howItWorksTitle}</h2>
+            <p className="text-xl text-slate-400">{t.howItWorksSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-600 to-emerald-600 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                1
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.step1Title}</h3>
+              <p className="text-slate-400">
+                {t.step1Desc}
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                2
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.step2Title}</h3>
+              <p className="text-slate-400">
+                {t.step2Desc}
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-yellow-600 to-amber-600 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                3
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.step3Title}</h3>
+              <p className="text-slate-400">
+                {t.step3Desc}
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-600 to-teal-600 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                4
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.step4Title}</h3>
+              <p className="text-slate-400">
+                {t.step4Desc}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who We Serve */}
+      <section className="py-20 px-6 bg-slate-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.whoWeServeTitle}</h2>
+            <p className="text-xl text-slate-400">{t.whoWeServeSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-slate-800 border border-slate-700 p-8 rounded-2xl">
+              <div className="text-4xl mb-4">🚀</div>
+              <h3 className="text-2xl font-bold mb-4">{t.segment1Title}</h3>
+              <p className="text-slate-400 mb-4">
+                {t.segment1Desc}
+              </p>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment1Point1}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment1Point2}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment1Point3}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-slate-800 border border-slate-700 p-8 rounded-2xl">
+              <div className="text-4xl mb-4">📈</div>
+              <h3 className="text-2xl font-bold mb-4">{t.segment2Title}</h3>
+              <p className="text-slate-400 mb-4">
+                {t.segment2Desc}
+              </p>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment2Point1}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment2Point2}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment2Point3}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-slate-800 border border-slate-700 p-8 rounded-2xl">
+              <div className="text-4xl mb-4">🎯</div>
+              <h3 className="text-2xl font-bold mb-4">{t.segment3Title}</h3>
+              <p className="text-slate-400 mb-4">
+                {t.segment3Desc}
+              </p>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment3Point1}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment3Point2}</span>
+                </li>
+                <li className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span>{t.segment3Point3}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-lg text-slate-400 mb-2">
+              <strong className="text-white">{t.industriesLabel}</strong> {t.industriesText}
+            </p>
+            <p className="text-lg text-slate-400">
+              <strong className="text-white">{t.locationLabel}</strong> {t.locationText}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / Assessment Section */}
+      <section id="assessment" className="py-20 px-6 bg-gradient-to-br from-green-900/40 via-slate-900 to-blue-900/40">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className={`inline-flex items-center gap-2 bg-yellow-600/20 border border-yellow-600/30 px-4 py-2 rounded-full text-yellow-400 text-sm font-semibold mb-8 ${isArabic ? 'flex-row-reverse' : ''}`}>
+            <Clock className="w-4 h-4" />
+            {t.assessmentTag}
+          </div>
+          
+          <h2 className="text-4xl md:text-6xl font-bold mb-6">
+            {t.assessmentTitle}
+          </h2>
+          
+          <p className="text-xl md:text-2xl mb-8 text-slate-300 leading-relaxed">
+            {t.assessmentSubtitle}
+          </p>
+
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-2xl p-8 mb-10">
+            <h3 className="text-2xl font-bold mb-6">{t.assessmentHowTitle}</h3>
+            <div className={`grid md:grid-cols-2 gap-6 ${isArabic ? 'text-right' : 'text-left'}`}>
+              <div className={`flex items-start gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                <div>
+                  <p className="font-semibold">{t.assessmentStep1Title}</p>
+                  <p className="text-slate-400 text-sm">{t.assessmentStep1Desc}</p>
+                </div>
+              </div>
+              <div className={`flex items-start gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                <div>
+                  <p className="font-semibold">{t.assessmentStep2Title}</p>
+                  <p className="text-slate-400 text-sm">{t.assessmentStep2Desc}</p>
+                </div>
+              </div>
+              <div className={`flex items-start gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+                <div>
+                  <p className="font-semibold">{t.assessmentStep3Title}</p>
+                  <p className="text-slate-400 text-sm">{t.assessmentStep3Desc}</p>
+                </div>
+              </div>
+              <div className={`flex items-start gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">4</div>
+                <div>
+                  <p className="font-semibold">{t.assessmentStep4Title}</p>
+                  <p className="text-slate-400 text-sm">{t.assessmentStep4Desc}</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="pt-6 border-t border-slate-700 mt-6">
+              <h4 className="font-semibold mb-3">{t.assessmentWhatTitle}</h4>
+              <div className="grid md:grid-cols-2 gap-3 text-sm">
+                <div className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-300">{t.assessmentBenefit1}</span>
+                </div>
+                <div className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-300">{t.assessmentBenefit2}</span>
+                </div>
+                <div className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-300">{t.assessmentBenefit3}</span>
+                </div>
+                <div className={`flex items-start gap-2 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-300">{t.assessmentBenefit4}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href={formLink} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 px-10 py-5 rounded-full font-bold text-xl transition-all transform hover:scale-105 shadow-2xl mb-4 ${isArabic ? 'flex-row-reverse' : ''}`}>
+            {t.assessmentCTA}
+            <ArrowRight className={`w-6 h-6 ${isArabic ? 'rotate-180' : ''}`} />
+          </a>
+
+          <p className="text-slate-400 text-sm mb-2">
+            {t.assessmentNote}
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-20 px-6 bg-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">{t.contactTitle}</h2>
+            <p className="text-xl text-slate-400">{t.contactSubtitle}</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-slate-900 border border-slate-700 p-8 rounded-2xl text-center">
+              <div className="w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Phone className="w-8 h-8 text-green-400" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.contactPhone}</h3>
+              <a href="tel:6043753922" className="text-green-400 hover:text-green-300 text-lg font-semibold transition-colors" dir="ltr">
+                604-375-3922
+              </a>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-700 p-8 rounded-2xl text-center">
+              <div className="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Mail className="w-8 h-8 text-blue-400" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.contactEmail}</h3>
+              <a href="mailto:nassnader@gmail.com" className="text-blue-400 hover:text-blue-300 text-lg font-semibold transition-colors break-all" dir="ltr">
+                nassnader@gmail.com
+              </a>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-700 p-8 rounded-2xl text-center">
+              <div className="w-16 h-16 bg-yellow-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Globe className="w-8 h-8 text-yellow-400" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">{t.contactLocation}</h3>
+              <p className="text-slate-300 text-lg">
+                {t.contactLocationText}<br/>
+                <span className="text-sm text-slate-400">{t.contactLocationSub}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 bg-slate-900 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <div className={`flex flex-col md:flex-row items-center justify-between gap-6 ${isArabic ? 'md:flex-row-reverse' : ''}`}>
+            <div className={`flex items-center gap-3 ${isArabic ? 'flex-row-reverse' : ''}`}>
+              <img 
+                src="inscco-logo.png" 
+                alt="InScco Business Solutions" 
+                className="h-14 w-auto"
+              />
+            </div>
+            <div className={`${isArabic ? 'text-center md:text-left' : 'text-center md:text-right'}`}>
+              <p className="text-slate-400 mb-2">{t.footerTagline}</p>
+              <p className="text-slate-500 text-sm">{t.footerCopyright}</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Add Arabic Font */}
+      {isArabic && (
+        <link
+          href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap"
+          rel="stylesheet"
+        />
+      )}
+    </div>
+  );
+}
